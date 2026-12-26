@@ -1,4 +1,8 @@
+<img src="https://tessaayv79.github.io/assets/art/aegis-fed.svg" width="100%" alt="Five simulated banks send model updates to one shared model.">
+
 # AEGIS-FED: federated ransomware detection for five banks
+
+[Project brief (PDF)](https://tessaayv79.github.io/briefs/aegis-fed.pdf) · [Portfolio](https://tessaayv79.github.io)
 
 A research prototype for privacy-preserving threat intelligence sharing with federated learning. Five fictional banks train one ransomware detector without sharing raw telemetry. A small permissioned ledger records who contributed and which model was approved.
 
