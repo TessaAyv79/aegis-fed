@@ -1,0 +1,53 @@
+
+AEGIS-FED demo | sector: finance | five organisations | quorum 4 of 5
+  A: Bank A (large retail bank), 6000 windows, has seen PHISH-LOADER
+  B: Bank B (commercial bank), 4500 windows, has seen VPN-INTRUDER
+  C: Bank C (digital-only bank), 3500 windows, has seen PHISH-LOADER, ADMIN-ABUSER
+  D: Bank D (wealth and custody bank), 3000 windows, has seen EXFIL-EXTORT
+  E: Bank E (regional credit union), 1500 windows, has seen PHISH-LOADER
+
+1. Local data stays local, models travel
+  Recall on campaigns an organisation has never seen: alone 1.4%, federated 46.7% (1% false-alert budget)
+  [PASS] federation detects unseen campaigns better than working alone
+  [PASS] all 500 update commitments are on the ledger
+  Ledger overhead: 1.8 ms per round, 234 KB in total, 21% of run time
+  [PASS] the ledger holds no telemetry, weights or indicators
+
+2. Secure aggregation: the aggregator sees the sum, not the parts
+  [PASS] masked sum equals the true sum
+  [PASS] one masked update is unrelated to the real one
+  [PASS] the sum survives when Bank E drops out
+
+3. Why sharing gradients is not automatically private
+  [PASS] attack: one incident record is rebuilt exactly from its gradient
+  [PASS] defence: with DP noise (epsilon 2.0 over 100 rounds) the rebuild fails
+
+4. A model becomes official only with a quorum
+  [PASS] the honest model is approved and its hash recorded
+  Bank B trains a backdoor: 57% of detected attacks disappear when the marker is present
+    A objects: raising vpn_off_hours + remote_admin_tool hides 62% of detected attacks
+    C objects: raising vpn_off_hours + mfa_push_burst hides 54% of detected attacks
+    E objects: raising vpn_off_hours + mfa_push_burst hides 65% of detected attacks
+  [PASS] the backdoored model is refused -> model for round 2 has 2 approvals, needs 4
+  [PASS] a model altered after approval does not match the recorded hash
+
+5. Membership: fake organisations cannot buy votes
+  [PASS] an outsider cannot commit an update -> Z is not an active member
+  [PASS] one sponsor is not enough to admit a new identity -> Z: 1 sponsor votes, needs 4
+  [PASS] one member cannot commit twice in a round -> B already committed in round 201
+  [PASS] a member cannot sign for another member -> bad signature for A
+
+6. Indicators beside the model: signed, receipted, and gated against poisoning
+  [PASS] the receiver can match the indicator to its ledger receipt
+  [PASS] one sighting: monitor only
+  [PASS] two independent sightings: block candidate
+  [PASS] poisoned indicator against a protected address goes to a human
+
+7. Withdrawal and audit
+  [PASS] after withdrawal, D can no longer contribute -> D is not an active member
+  [PASS] an auditor re-checks the whole chain: 104 blocks verified
+  [PASS] a changed record is found: block 5: contents changed
+  [PASS] comparison: a single-operator signed log accepts a rewrite by its own operator
+
+23/23 checks passed
+
