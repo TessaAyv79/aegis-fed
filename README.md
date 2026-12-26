@@ -1,6 +1,6 @@
 # AEGIS-FED: federated ransomware detection for five banks
 
-A research prototype for Project C, *Privacy-Preserving Cyber Threat Intelligence Sharing Using Federated Learning and Emerging Trust Technologies*. Five fictional banks train one ransomware detector without sharing raw telemetry. A small permissioned ledger records who contributed and which model was approved.
+A research prototype for privacy-preserving threat intelligence sharing with federated learning. Five fictional banks train one ransomware detector without sharing raw telemetry. A small permissioned ledger records who contributed and which model was approved.
 
 Everything is synthetic: the banks, the campaigns and the telemetry. After the packages are installed, it runs offline.
 
@@ -11,15 +11,15 @@ Python 3.10 or newer. In PowerShell, inside this folder:
 ```powershell
 python -m pip install -r requirements.txt
 python -m aegis_fed demo                        # 23 checks, a few seconds
-python -m aegis_fed demo --sector healthcare    # the hospital scenario from the brief
+python -m aegis_fed demo --sector healthcare    # the hospital scenario
 python -m unittest discover tests               # 14 tests
 python -m aegis_fed experiments                 # rebuilds results/results.json, about 4 to 10 minutes
 python -m aegis_fed charts                      # redraws the figures
 ```
 
-## Where each task in the brief is covered
+## Where each capability lives
 
-| Task in the brief | File |
+| Capability | File |
 |---|---|
 | 1. CTI sharing (STIX 2.1, signed sightings) | `aegis_fed/cti.py` |
 | 2. Federated learning | `aegis_fed/federation.py`, `model.py` |
