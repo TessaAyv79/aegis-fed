@@ -88,7 +88,7 @@ def sybil(R):
 
 
 def architecture(sector="finance"):
-    """The diagram the brief asks for: one column of stages, the ledger beside it."""
+    """Architecture diagram: one column of stages, the ledger beside it."""
     org = "Bank" if sector == "finance" else "Hospital"
     fig, ax = plt.subplots(figsize=(11, 11.2)); ax.set_xlim(0, 110); ax.set_ylim(0, 112); ax.axis("off")
 
